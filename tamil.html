@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>23AMT602 – கணினிப் பார்வை மற்றும் படச் செயலாக்கம் | B.E. CSE (AIML)</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Tamil", "Latha", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2rem 1rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 1rem; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .lang-btn {
+      background: #ffffff;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .lang-btn:hover { background: #e2e8f0; }
+    header h1 { font-size: 1.6rem; margin-top: 0.6rem; }
+    header p { color: #cbd5e1; margin-top: 0.3rem; font-size: 0.95rem; }
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding: 0.75rem 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    main { padding: 2rem 0; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 { font-size: 1.05rem; color: var(--accent); margin: 1.1rem 0 0.4rem; }
+    p { margin-bottom: 0.85rem; }
+    ul.clean-list { margin-left: 1.35rem; margin-bottom: 0.85rem; }
+    ul.clean-list li { margin-bottom: 0.45rem; }
+    .example-box {
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+    .matrix {
+      font-family: monospace;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .notice {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 0.9rem 1rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      margin-top: 0.75rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <span style="font-size:0.9rem;">B.E. CSE (AI &amp; ML) துறை • ஆறாம் பருவம் (2026–2027)</span>
+      <a class="lang-btn" href="index.html">English Version</a>
+    </div>
+    <h1>23AMT602 – கணினிப் பார்வை மற்றும் படச் செயலாக்கம் (Vision and Image Processing)</h1>
+    <p>மாணவர்கள் மற்றும் பெற்றோருக்கான தமிழ் பாடத்திட்ட இணையதளம்</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <ul>
+      <li><a href="#overview">பாட அறிமுகம்</a></li>
+      <li><a href="#outcomes">கற்றல் விளைவுகள்</a></li>
+      <li><a href="#material">பாடக் குறிப்பு (வடிகட்டல்)</a></li>
+      <li><a href="#assessment">மதிப்பீடு &amp; வருகை</a></li>
+      <li><a href="#contact">தொடர்பு கொள்ள</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section id="overview">
+    <h2>1. பாட அறிமுகம் (Course Overview)</h2>
+    <p>
+      <strong>23AMT602 – கணினிப் பார்வை மற்றும் படச் செயலாக்கம் (Vision and Image Processing)</strong> பாடத்திற்கு நல்வரவு. கணினிகள் எவ்வாறு புகைப்படங்கள் மற்றும் காணொளிகளைப் (Images &amp; Videos) பதிவு செய்கின்றன, அவற்றின் தரத்தை மேம்படுத்துகின்றன, மற்றும் படங்களில் உள்ள பொருட்களை அடையாளம் காண்கின்றன என்பதை இப்பாடம் கற்றுத் தருகிறது.
+    </p>
+    <p>
+      <em>பெற்றோர் மற்றும் மாணவர்களுக்கான குறிப்பு:</em> ஆங்கிலப் பாடப்புத்தகங்களில் உள்ள தொழில்நுட்பக் கருத்துகளை எளிதாகப் புரிந்துகொள்ள உதவும் வகையில் இந்தத் தமிழ் பக்கம் உருவாக்கப்பட்டுள்ளது. தேர்வுகளில் ஆங்கிலக் கலைச்சொற்களைப் பயன்படுத்துவது எளிதாக இருக்க, முக்கிய சொற்கள் அடைப்புக்குறிக்குள் ஆங்கிலத்திலும் கொடுக்கப்பட்டுள்ளன.
+    </p>
+    <ul class="clean-list">
+      <li><strong>பாடக் குறியீடு:</strong> 23AMT602 (3 Credits | 45 மணி நேரம்)</li>
+      <li><strong>பகுதி I (Module I – 23 மணி நேரம்):</strong> பட உருவாக்கம், வடிகட்டல் (Filtering), பிரித்தல் (Segmentation), மற்றும் பண்பு கண்டறிதல் (Feature Detection).</li>
+      <li><strong>பகுதி II (Module II – 22 மணி நேரம்):</strong> இயக்க மதிப்பீடு (Motion Estimation), பட இணைப்பு (Image Stitching), மற்றும் பொருள் அடையாளம் காணல் (Recognition).</li>
+    </ul>
+  </section>
+
+  <section id="outcomes">
+    <h2>2. பாடத்தின் கற்றல் விளைவுகள் (Course Outcomes)</h2>
+    <p>இப்பாடத்தை நிறைவு செய்யும்போது மாணவர்கள் கீழ்க்கண்ட திறன்களைப் பெறுவர்:</p>
+    <ul class="clean-list">
+      <li><strong>CO1:</strong> கணினிப் பார்வையில் வடிவியல் மாற்றங்கள் (Geometric Transformations) மற்றும் ஒளி சார்ந்த பட உருவாக்கத்தைப் (Photometric Formation) பயன்படுத்த முடியும்.</li>
+      <li><strong>CO2:</strong> படத் தரத்தை மேம்படுத்த புள்ளிச் செயல்பாடுகள் (Point Operators), வடிகட்டல் (Filtering) மற்றும் படப் பிரித்தல் (Segmentation) முறைகளைப் பகுப்பாய்வு செய்ய முடியும்.</li>
+      <li><strong>CO3:</strong> படங்களைச் சீரமைக்கவும் (Alignment) நிலை மதிப்பீடு (Pose Estimation) செய்யவும் பண்பு கண்டறிதல் (Feature Detection) முறைகளைச் செயல்படுத்த முடியும்.</li>
+      <li><strong>CO4:</strong> இயக்க மதிப்பீடு (Dense Motion Estimation) மற்றும் பட இணைப்பு (Image Stitching) வழிமுறைகளைத் திறம்படப் பயன்படுத்த முடியும்.</li>
+      <li><strong>CO5*:</strong> நிஜ உலகச் சூழலில் பொருள், முகம் மற்றும் காட்சி அடையாளம் காணும் (Object &amp; Scene Recognition) முறைகளை மதிப்பீடு செய்ய முடியும்.</li>
+    </ul>
+  </section>
+
+  <section id="material">
+    <h2>3. தமிழ் பாடக் குறிப்பு: பட வடிகட்டல் (Module I – Spatial Filtering)</h2>
+    <p>
+      ஒரு டிஜிட்டல் படம் என்பது எண்களால் ஆன கட்டம் (Pixel Matrix) ஆகும். ஒவ்வொரு கட்டத்திலும் <strong>0 (கருப்பு)</strong> முதல் <strong>255 (வெள்ளை)</strong> வரையிலான ஒளி அளவு இருக்கும். படத்தில் ஏற்படும் தேவையற்ற புள்ளிகளை (Noise) நீக்கித் தெளிவுபடுத்த <strong>படத்தின் நேரடிப் பகுதி வடிகட்டல் (Spatial Filtering)</strong> பயன்படுகிறது.
+    </p>
+
+    <h3>அ) சராசரி வடிகட்டி (Mean / Box Filter)</h3>
+    <p>
+      ஒரு மையப் படப்புள்ளியையும் (Center Pixel) அதைச் சுற்றியுள்ள 8 படப்புள்ளிகளையும் சேர்த்து (மொத்தம் 9 எண்கள்), அவற்றின் <strong>சராசரியை (Average)</strong> கணக்கிட்டு மையத்தில் வைக்கும் முறை. இது படத்தை மென்மையாக்கும்; ஆனால் படத்தின் விளிம்புகளை (Edges) சற்று மங்கலாக்கிவிடும் (Blur).
+    </p>
+
+    <h3>ஆ) இடைநிலை வடிகட்டி (Median Filter)</h3>
+    <p>
+      சுற்றியுள்ள 9 படப்புள்ளி எண்களையும் <strong>ஏறுவரிசையில் (Ascending Order)</strong> அடுக்கி, சரியாக நடுவில் (5-வது இடத்தில்) வரும் எண்ணை மையத்தில் வைக்கும் முறை. இது <strong>கருப்பு-வெள்ளை புள்ளி இடையூறுகளை (Salt-and-Pepper Noise)</strong> முழுமையாக நீக்கி, <strong>விளிம்புப் பாதுகாப்பை (Edge Preservation)</strong> சிறப்பாக வழங்கும்.
+    </p>
+
+    <div class="example-box">
+      <strong>எளிய எடுத்துக்காட்டு (3×3 படப்புள்ளி கட்டம்):</strong><br>
+      கீழே உள்ள கட்டத்தில் நடுவில் மட்டும் <strong>255</strong> என்ற தேவையற்ற வெள்ளைப் புள்ளி (Noise) உள்ளது:<br>
+      <div class="matrix">
+        40 &nbsp; 42 &nbsp; 41<br>
+        39 &nbsp; <strong>255</strong> &nbsp; 43<br>
+        40 &nbsp; 41 &nbsp; 42
+      </div>
+      <ul class="clean-list" style="margin-top:0.5rem;">
+        <li><strong>Mean Filter (சராசரி):</strong> (40+42+41+39+255+43+40+41+42) ÷ 9 = <strong>64.7 ≈ 65</strong>. <em>(255 என்ற பிழை சராசரியை உயர்த்தி, அந்த இடத்தை மங்கலாக்கிவிட்டது.)</em></li>
+        <li><strong>Median Filter (இடைநிலை):</strong> ஏறுவரிசை: 39, 40, 40, 41, <strong>[41]</strong>, 42, 42, 43, 255. நடுவில் உள்ள எண் = <strong>41</strong>. <em>(255 என்ற பிழை முழுமையாக நீக்கப்பட்டு, இயல்பான ஒளி அளவு மீட்கப்பட்டது!)</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="assessment">
+    <h2>4. மதிப்பீடு மற்றும் வருகைப் பதிவு (Assessment &amp; Attendance)</h2>
+    <ul class="clean-list">
+      <li><strong>உள் மதிப்பீடு (CIA – 40 மதிப்பெண்கள்):</strong> இரண்டு உள் தேர்வுகள் (CIA 1 &amp; CIA 2), பயிற்சிக் கணக்குகள் மற்றும் வகுப்பறை வினாடி-வினா.</li>
+      <li><strong>பருவ இறுதித் தேர்வு (End-Semester Exam – 60 மதிப்பெண்கள்):</strong> 3 மணி நேர எழுத்துத் தேர்வு.</li>
+    </ul>
+    <div class="notice">
+      <strong>முக்கிய அறிவிப்பு:</strong> பருவ இறுதித் தேர்வு எழுத குறைந்தபட்சம் <strong>75% வருகைப் பதிவு (Attendance)</strong> கட்டாயம். மாணவர்கள் AI கருவிகளைக் கருத்துகளைப் புரிந்துகொள்ளப் பயன்படுத்தலாம்; ஆனால் தேர்வு மற்றும் ஒப்படைப்புகளில் (Assignments) சொந்தப் புரிதலை வெளிப்படுத்துவது அவசியம்.
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>5. பாட ஒருங்கிணைப்பாளர் தொடர்பு (Contact)</h2>
+    <p>
+      <strong>சந்தேகம் தீர்க்கும் நேரம்:</strong> திங்கள் மற்றும் புதன், மாலை 3:30 – 4:45 மணி (AIML துறை ஆசிரியர் அறை). மாணவர்கள் தமிழ் அல்லது ஆங்கிலம் எதில் வேண்டுமானாலும் தயக்கமின்றி சந்தேகங்களைக் கேட்கலாம்.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    23AMT602 – கணினிப் பார்வை மற்றும் படச் செயலாக்கம் • B.E. CSE (AIML) • 2026–2027
+  </div>
+</footer>
+
+</body>
+</html>

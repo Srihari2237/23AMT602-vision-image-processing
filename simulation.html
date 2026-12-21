@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3×3 Spatial Filter Explorer | 23AMT602</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1.5rem 1rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .nav-btn {
+      background: #ffffff;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .nav-btn:hover { background: #e2e8f0; }
+    header h1 { font-size: 1.5rem; margin-top: 0.5rem; }
+    header p { color: #cbd5e1; font-size: 0.92rem; }
+    main { padding: 1.5rem 0 2.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.35rem;
+    }
+    .goal-box {
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      font-size: 0.92rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    button {
+      background: #e2e8f0;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button:hover { background: #cbd5e1; }
+    button.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 74px);
+      gap: 6px;
+      margin: 0.75rem 0;
+    }
+    .pixel-cell {
+      width: 74px;
+      height: 74px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .pixel-cell.center {
+      border: 3px solid #d97706;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+    }
+    .pixel-cell input {
+      width: 56px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid rgba(100,116,139,0.5);
+      border-radius: 4px;
+      padding: 2px;
+      background: rgba(255,255,255,0.88);
+      color: #0f172a;
+    }
+    .kernel-cell {
+      width: 64px;
+      height: 52px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .kernel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      gap: 6px;
+      margin: 0.75rem 0;
+    }
+    .result-preview {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0.75rem 0;
+      padding: 0.85rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .swatch {
+      width: 68px;
+      height: 68px;
+      border-radius: 6px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .step-box {
+      background: #f1f5f9;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      margin-top: 0.75rem;
+    }
+    .insight {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      border-radius: 4px;
+      font-size: 0.92rem;
+    }
+    .tamil-hint {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.35rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <span style="font-size:0.88rem;">23AMT602 – VISION AND IMAGE PROCESSING • CO2 INTERACTIVE LAB</span>
+      <a class="nav-btn" href="index.html">← Back to Course Portal</a>
+    </div>
+    <h1>3×3 Spatial Filter Explorer (பட வடிகட்டல் ஆய்வகம்)</h1>
+    <p>Edit any pixel (0 = Black, 255 = White) or load a classroom scenario to inspect how spatial filters transform the center pixel.</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <div class="goal-box">
+      <strong>Learning Goal (CO2 – K4 Analyze):</strong> Observe how <em>Mean</em>, <em>Median</em>, <em>Sobel Edge</em>, and <em>Sharpening</em> filters react to salt-and-pepper noise and sharp edges on a 3×3 pixel patch, and verify the exact hand-calculation steps.
+      <div class="tamil-hint"><strong>தமிழ் குறிப்பு:</strong> நடுவில் உள்ள மஞ்சள் கட்டம் (Center Pixel) எவ்வாறு ஒவ்வொரு வடிகட்டியாலும் மாறுகிறது என்பதைக் கவனிக்கவும்.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Step 1: Choose a Classroom Scenario (or Edit Any Pixel Below)</h2>
+    <div class="controls">
+      <button type="button" onclick="loadPreset('noise')">1. Salt-and-Pepper Noise (255 Spike)</button>
+      <button type="button" onclick="loadPreset('edge')">2. Sharp Vertical Edge</button>
+      <button type="button" onclick="loadPreset('flat')">3. Smooth Low-Contrast Region</button>
+    </div>
+
+    <h2>Step 2: Select Spatial Filter</h2>
+    <div class="controls" id="filterButtons">
+      <button type="button" class="active" data-filter="mean" onclick="selectFilter('mean')">Mean (Box) Filter</button>
+      <button type="button" data-filter="median" onclick="selectFilter('median')">Median Filter (Non-Linear)</button>
+      <button type="button" data-filter="sobel" onclick="selectFilter('sobel')">Sobel Vertical Edge (Gx)</button>
+      <button type="button" data-filter="sharpen" onclick="selectFilter('sharpen')">Laplacian Sharpening</button>
+    </div>
+
+    <div class="workspace">
+      <div>
+        <strong>Input 3×3 Pixel Patch (0–255)</strong>
+        <p style="font-size:0.85rem; color:var(--muted);">Amber border marks the center pixel being computed.</p>
+        <div class="grid-3x3" id="inputGrid"></div>
+      </div>
+
+      <div>
+        <strong id="kernelTitle">Filter Mask / Operation</strong>
+        <p id="kernelDesc" style="font-size:0.85rem; color:var(--muted);"></p>
+        <div class="kernel-grid" id="kernelGrid"></div>
+      </div>
+
+      <div>
+        <strong>Output Center Pixel</strong>
+        <div class="result-preview">
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted); text-align:center;">Before</div>
+            <div class="swatch" id="beforeSwatch">255</div>
+          </div>
+          <div style="font-size:1.4rem; font-weight:700; color:var(--primary);">→</div>
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted); text-align:center;">After</div>
+            <div class="swatch" id="afterSwatch">65</div>
+          </div>
+        </div>
+        <div id="outputSummary" style="font-size:0.9rem;"></div>
+      </div>
+    </div>
+
+    <div class="step-box" id="mathSteps"></div>
+    <div class="insight" id="pedagogyNote"></div>
+  </section>
+
+</main>
+
+<footer>
+  23AMT602 – Vision and Image Processing • Interactive Learning Resource (Part 8) • Department of B.E. CSE (AIML)
+</footer>
+
+<script>
+  const presets = {
+    noise: [40, 42, 41, 39, 255, 43, 40, 41, 42],
+    edge:  [30, 32, 220, 28, 30, 225, 31, 29, 218],
+    flat:  [120, 122, 121, 119, 120, 122, 121, 120, 118]
+  };
+
+  let pixels = [...presets.noise];
+  let currentFilter = 'mean';
+
+  function clamp(val) {
+    return Math.max(0, Math.min(255, Math.round(val)));
+  }
+
+  function contrastColor(gray) {
+    return gray < 128 ? '#ffffff' : '#0f172a';
+  }
+
+  function renderInputGrid() {
+    const grid = document.getElementById('inputGrid');
+    grid.innerHTML = '';
+    pixels.forEach((val, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'pixel-cell' + (idx === 4 ? ' center' : '');
+      cell.style.backgroundColor = `rgb(${val},${val},${val})`;
+
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.min = 0;
+      input.max = 255;
+      input.value = val;
+      input.setAttribute('aria-label', `Pixel ${idx + 1}`);
+      input.addEventListener('input', (e) => {
+        let v = parseInt(e.target.value, 10);
+        if (isNaN(v)) v = 0;
+        v = Math.max(0, Math.min(255, v));
+        pixels[idx] = v;
+        cell.style.backgroundColor = `rgb(${v},${v},${v})`;
+        compute();
+      });
+      cell.appendChild(input);
+      grid.appendChild(cell);
+    });
+  }
+
+  function loadPreset(name) {
+    pixels = [...presets[name]];
+    renderInputGrid();
+    compute();
+  }
+
+  function selectFilter(name) {
+    currentFilter = name;
+    document.querySelectorAll('#filterButtons button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.filter === name);
+    });
+    compute();
+  }
+
+  function renderKernel(labels) {
+    const kGrid = document.getElementById('kernelGrid');
+    kGrid.innerHTML = '';
+    labels.forEach(lbl => {
+      const div = document.createElement('div');
+      div.className = 'kernel-cell';
+      div.textContent = lbl;
+      kGrid.appendChild(div);
+    });
+  }
+
+  function compute() {
+    const centerBefore = pixels[4];
+    let rawOut = 0;
+    let finalOut = 0;
+    let stepsText = '';
+    let noteText = '';
+
+    if (currentFilter === 'mean') {
+      document.getElementById('kernelTitle').textContent = '3×3 Mean (Box) Kernel';
+      document.getElementById('kernelDesc').textContent = 'Averages all 9 neighbors equally (Linear Smoothing).';
+      renderKernel(['1/9','1/9','1/9','1/9','1/9','1/9','1/9','1/9','1/9']);
+
+      const sum = pixels.reduce((a, b) => a + b, 0);
+      rawOut = sum / 9;
+      finalOut = clamp(rawOut);
+      stepsText = `Step 1 (Sum all 9 pixels): ${pixels.join(' + ')} = ${sum}\nStep 2 (Divide by 9):      ${sum} / 9 = ${rawOut.toFixed(2)}\nStep 3 (Rounded Output):   ${finalOut}`;
+      noteText = `<strong>Faculty Takeaway:</strong> Notice how a single extreme pixel (like 255) pulls the Mean upward, blurring the neighborhood instead of cleanly removing the outlier. (சராசரி எடுப்பதால் பிழை எண் விடையைப் பாதிக்கிறது.)`;
+
+    } else if (currentFilter === 'median') {
+      document.getElementById('kernelTitle').textContent = '3×3 Median Operation';
+      document.getElementById('kernelDesc').textContent = 'Sorts all 9 pixels and selects the middle (5th) value.';
+      renderKernel(['Sort','All','9','Pick','5th','Val','(No','Fixed','Mask)']);
+
+      const sorted = [...pixels].sort((a, b) => a - b);
+      rawOut = sorted[4];
+      finalOut = clamp(rawOut);
+      const formatted = sorted.map((v, i) => i === 4 ? `[${v}]` : `${v}`).join(', ');
+      stepsText = `Step 1 (Sort Ascending): ${formatted}\nStep 2 (5th Value):      ${finalOut}`;
+      noteText = `<strong>Faculty Takeaway:</strong> Extreme noise spikes (0 or 255) are pushed to the ends of the sorted list and completely ignored, preserving sharp edges. (இடைநிலை எண் பிழைப் புள்ளியை முழுமையாக நீக்குகிறது.)`;
+
+    } else if (currentFilter === 'sobel') {
+      document.getElementById('kernelTitle').textContent = 'Sobel Vertical Edge Mask (Gx)';
+      document.getElementById('kernelDesc').textContent = 'Measures horizontal intensity jump (detects vertical edges).';
+      const w = [-1, 0, 1, -2, 0, 2, -1, 0, 1];
+      renderKernel(w.map(String));
+
+      rawOut = pixels.reduce((acc, p, i) => acc + p * w[i], 0);
+      finalOut = clamp(Math.abs(rawOut));
+      const terms = pixels.map((p, i) => `(${w[i]}×${p})`).join(' + ');
+      stepsText = `Step 1 (Weighted Sum):  ${terms}\nStep 2 (Raw Gradient):  Gx = ${rawOut}\nStep 3 (Magnitude |Gx|, clamped 0–255): ${finalOut}`;
+      noteText = `<strong>Faculty Takeaway:</strong> On a flat region, Gx is near 0 (dark). Across a sharp vertical boundary, |Gx| becomes very large (bright white edge).`;
+
+    } else if (currentFilter === 'sharpen') {
+      document.getElementById('kernelTitle').textContent = 'Laplacian Sharpening Mask';
+      document.getElementById('kernelDesc').textContent = 'Boosts center pixel relative to its 4 direct neighbors.';
+      const w = [0, -1, 0, -1, 5, -1, 0, -1, 0];
+      renderKernel(w.map(String));
+
+      rawOut = pixels.reduce((acc, p, i) => acc + p * w[i], 0);
+      finalOut = clamp(rawOut);
+      stepsText = `Step 1 (Weighted Sum):  5×(${pixels[4]}) - (${pixels[1]} + ${pixels[3]} + ${pixels[5]} + ${pixels[7]})\nStep 2 (Raw Result):    ${rawOut}\nStep 3 (Clamped 0–255): ${finalOut}`;
+      noteText = `<strong>Faculty Takeaway:</strong> Sharpening enhances fine edge contrast, but notice what happens if you apply it to a noisy pixel—it amplifies the noise! Always denoise before sharpening.`;
+    }
+
+    const beforeSwatch = document.getElementById('beforeSwatch');
+    beforeSwatch.textContent = centerBefore;
+    beforeSwatch.style.backgroundColor = `rgb(${centerBefore},${centerBefore},${centerBefore})`;
+    beforeSwatch.style.color = contrastColor(centerBefore);
+
+    const afterSwatch = document.getElementById('afterSwatch');
+    afterSwatch.textContent = finalOut;
+    afterSwatch.style.backgroundColor = `rgb(${finalOut},${finalOut},${finalOut})`;
+    afterSwatch.style.color = contrastColor(finalOut);
+
+    document.getElementById('outputSummary').innerHTML =
+      `Center pixel changed from <strong>${centerBefore}</strong> to <strong>${finalOut}</strong> (Raw: ${rawOut.toFixed ? rawOut.toFixed(1) : rawOut}).`;
+    document.getElementById('mathSteps').textContent = stepsText;
+    document.getElementById('pedagogyNote').innerHTML = noteText;
+  }
+
+  renderInputGrid();
+  compute();
+</script>
+</body>
+</html>
